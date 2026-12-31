@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>個人開発・ものづくりアーカイブ</title>
+  <meta name="description" content="ひらめきと工夫を積み重ね、世界に新たな形を創る。電子工作・ロボット・自作キーボードからAndroidアプリ、写真までの個人開発・ものづくりアーカイブ。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header site-header-hero">
+    <img id="site-hero-img" class="hero-bg-img" src="assets/hero/panda-hero.jpg" alt="枝の上でくつろぐパンダのヒーロー写真">
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <div class="header-eyebrow">MAKER &amp; DEVELOPER ARCHIVE</div>
+      <h1 class="site-title" id="site-title">個人開発・ものづくりアーカイブ</h1>
+      <p class="site-theme-phrase" id="site-theme-phrase">ひらめきと工夫を積み重ね、世界に新たな形を創る！</p>
+      <p class="site-subtitle" id="site-subtitle">電子工作・ロボット・自作キーボードからAndroidアプリ、写真、苔テラリウムまで。<br>日々の工夫を形にする個人制作の記録です。</p>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- 主軸の3作品 -->
+    <section class="section-block" aria-labelledby="heading-works">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="heading-works">主軸の3作品</h2>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="works-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-num">No.</th>
+              <th scope="col" class="col-gif">作品イメージ(GIFアニメ)</th>
+              <th scope="col" class="col-info">作品名・概要</th>
+              <th scope="col" class="col-link">作品記事</th>
+            </tr>
+          </thead>
+          <tbody id="works-table-body">
+            <!-- js/app.js が描画 -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ページに添える3つのコーナー -->
+    <section class="section-block" aria-label="アプリ開発・写真・小作品">
+      <div class="companion-grid">
+        <article class="companion-card" aria-labelledby="heading-app">
+          <div class="companion-head">
+            <h2 class="companion-title" id="heading-app">アプリ開発</h2>
+            <span class="companion-sub">Android / 1件表示</span>
+          </div>
+          <div id="featured-app-body" class="companion-body">
+            <!-- js/app.js が描画 -->
+          </div>
+        </article>
+
+        <article class="companion-card" aria-labelledby="heading-photo">
+          <div class="companion-head">
+            <h2 class="companion-title" id="heading-photo">写真</h2>
+            <span class="companion-sub">未閲覧優先</span>
+          </div>
+          <div id="featured-photo-body" class="companion-body">
+            <!-- js/app.js が描画 -->
+          </div>
+        </article>
+
+        <article class="companion-card" aria-labelledby="heading-craft">
+          <div class="companion-head">
+            <h2 class="companion-title" id="heading-craft">小作品</h2>
+            <span class="companion-sub">苔テラリウム等</span>
+          </div>
+          <div id="featured-craft-body" class="companion-body">
+            <!-- js/app.js が描画 -->
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note" id="footer-sample-note"></p>
+      <div class="footer-row">
+        <span id="footer-copyright">© kjsugi77</span>
+        <nav class="footer-links" aria-label="関連リンク">
+          <button type="button" id="btn-secret-profile" class="secret-trigger">隠しプロフィール</button>
+          <button type="button" id="btn-secret-comment" class="secret-trigger">ひっそり備忘録</button>
+          <a id="footer-github-link" href="https://github.com/kjsugi77" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a id="footer-repo-link" href="https://github.com/kjsugi77/kjsugi77.github.io" target="_blank" rel="noopener noreferrer">このサイトのリポジトリ</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- モーダル1: 作品GIF拡大（GIFのみ） -->
+  <div class="modal-backdrop" id="work-modal" role="dialog" aria-modal="true" aria-label="作品イメージ拡大" hidden>
+    <div class="modal-dialog modal-dialog-gif">
+      <div class="modal-body modal-body-gif">
+        <div class="work-modal-frame">
+          <img id="work-modal-gif" src="" alt="" class="work-modal-img">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn modal-close-bottom" data-close-modal="true">✕ 閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- モーダル2: アプリ一覧・操作シミュレーション・動画 -->
+  <div class="modal-backdrop" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="app-modal-title" hidden>
+    <div class="modal-dialog modal-dialog-app">
+      <div class="modal-header">
+        <h2 class="modal-title" id="app-modal-title"></h2>
+      </div>
+      <div class="modal-body">
+        <div class="switcher-row" id="app-modal-switcher" role="group" aria-label="アプリ一覧切替"></div>
+
+        <div class="app-modal-layout">
+          <div class="app-modal-preview">
+            <div class="modal-tabs" role="tablist" aria-label="表示切替">
+              <button type="button" role="tab" id="tab-app-demo" class="modal-tab is-active" aria-selected="true">操作シミュレーション</button>
+              <button type="button" role="tab" id="tab-app-video" class="modal-tab" aria-selected="false">紹介動画</button>
+            </div>
+            <div id="app-modal-panel" class="app-modal-panel"></div>
+          </div>
+
+          <div class="app-modal-info">
+            <p class="modal-desc" id="app-modal-desc"></p>
+            <div class="tech-stack-row" id="app-modal-tech-stack" hidden></div>
+            <h3 class="card-subhead">主な特徴</h3>
+            <ul class="hanging-list" id="app-modal-highlights"></ul>
+            <p class="sample-notice" id="app-modal-sample-notice" hidden></p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn modal-close-bottom" data-close-modal="true">✕ 閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- モーダル3: 写真拡大ライトボックス -->
+  <div class="modal-backdrop" id="photo-modal" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title" hidden>
+    <div class="modal-dialog modal-dialog-photo">
+      <div class="modal-header photo-modal-header">
+        <h2 class="modal-title" id="photo-modal-title"></h2>
+        <span class="counter-pill" id="lightbox-counter">1 / 1</span>
+      </div>
+      <div class="modal-body">
+        <div class="lightbox-stage-wrap">
+          <div class="lightbox-stage" id="lightbox-stage">
+            <img id="lightbox-image" src="" alt="" class="lightbox-image" draggable="false">
+          </div>
+          <div class="lightbox-nav-bar">
+            <button type="button" class="btn lightbox-arrow-btn" id="btn-photo-prev" aria-label="前の写真">＜</button>
+            <div class="lightbox-zoom-controls" aria-label="拡大縮小操作">
+              <button type="button" class="btn btn-icon" id="btn-zoom-out" aria-label="縮小">−</button>
+              <span class="zoom-level" id="lightbox-zoom-level">100%</span>
+              <button type="button" class="btn btn-icon" id="btn-zoom-in" aria-label="拡大">＋</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-zoom-reset">等倍</button>
+            </div>
+            <button type="button" class="btn lightbox-arrow-btn" id="btn-photo-next" aria-label="次の写真">＞</button>
+          </div>
+        </div>
+
+        <p class="lightbox-hint">ダブルタップ／ダブルクリック・ピンチで拡大縮小、拡大時はドラッグで移動できます。</p>
+
+        <div class="lightbox-meta">
+          <p class="lightbox-location" id="lightbox-location"></p>
+          <p class="lightbox-comment" id="lightbox-comment"></p>
+        </div>
+
+        <div class="lightbox-thumbs" id="lightbox-thumbs" aria-label="写真サムネイル一覧"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn modal-close-bottom" data-close-modal="true">✕ 閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- モーダル4: 小作品詳細 -->
+  <div class="modal-backdrop" id="craft-modal" role="dialog" aria-modal="true" aria-labelledby="craft-modal-title" hidden>
+    <div class="modal-dialog modal-dialog-work">
+      <div class="modal-header photo-modal-header">
+        <h2 class="modal-title" id="craft-modal-title"></h2>
+        <span class="platform-pill" id="craft-modal-category"></span>
+      </div>
+      <div class="modal-body">
+        <div class="switcher-row" id="craft-modal-switcher" role="group" aria-label="小作品一覧切替"></div>
+        <div class="work-modal-frame">
+          <img id="craft-modal-img" src="" alt="" class="work-modal-img">
+        </div>
+        <p class="modal-desc" id="craft-modal-desc"></p>
+        <div class="work-tags" id="craft-modal-tags"></div>
+        <p class="sample-notice" id="craft-modal-note" hidden></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn modal-close-bottom" data-close-modal="true">✕ 閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- モーダル5: 隠しプロフィール -->
+  <div class="modal-backdrop" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" hidden>
+    <div class="modal-dialog modal-dialog-work">
+      <div class="modal-header">
+        <h2 class="modal-title" id="profile-modal-title">隠しプロフィール</h2>
+      </div>
+      <div class="modal-body">
+        <div class="profile-modal-stack">
+          <div class="profile-card">
+            <h3 class="card-subhead">現在のテーマ</h3>
+            <p class="profile-theme" id="profile-theme"></p>
+
+            <h3 class="card-subhead card-subhead-spaced">趣味・スタイル</h3>
+            <ul class="hanging-list" id="profile-hobbies">
+              <!-- js/app.js が描画 -->
+            </ul>
+          </div>
+
+          <div class="profile-card">
+            <h3 class="card-subhead">取得資格</h3>
+            <table class="qual-table">
+              <tbody id="profile-qualifications">
+                <!-- js/app.js が描画 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn modal-close-bottom" data-close-modal="true">✕ 閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- モーダル6: ひっそり備忘録 -->
+  <div class="modal-backdrop" id="secret-modal" role="dialog" aria-modal="true" aria-labelledby="secret-modal-title" hidden>
+    <div class="modal-dialog modal-dialog-memo">
+      <div class="modal-header">
+        <h2 class="modal-title" id="secret-modal-title">ひっそり備忘録</h2>
+      </div>
+      <div class="modal-body">
+        <p class="memo-intro" id="secret-modal-intro"></p>
+        <p class="memo-since" id="secret-modal-since"></p>
+        <div class="memo-toolbar" id="secret-modal-toolbar"></div>
+        <div class="memo-list" id="secret-modal-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn modal-close-bottom" data-close-modal="true">✕ 閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/portfolio-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/rotator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

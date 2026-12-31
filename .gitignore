@@ -1,0 +1,43 @@
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local-only management (excluded from Public GitHub Pages repo)
+articles/
+raw_media/
+tools/
+kicad/
+drafts/
+private/
+notes/
+tmp/
+temp/
+
+# Secrets & credentials safety net
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*credential*
+
+# Large raw media, design sources, and app binaries (prevent accidental upload)
+*.mov
+*.avi
+*.mkv
+*.psd
+*.ai
+*.zip
+*.apk
+
+# Temp / Node
+*.tmp
+*.bak
+node_modules/
